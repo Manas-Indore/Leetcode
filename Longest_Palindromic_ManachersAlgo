@@ -1,0 +1,45 @@
+class Solution {
+    public String longestPalindrome(String s) {
+        int n = s.length();
+        if (n <= 1) return s;
+
+        String str = "@#";
+        for (char ch : s.toCharArray()) {
+            str += ch + "#";
+        }
+        str += "$";
+
+        int m = str.length();
+        int[] p = new int[m];
+
+        int c = 0, r = 0;
+        int maxLen = 0, center = 0;
+
+        for (int i = 1; i < m - 1; i++) {
+
+            int mirror = 2 * c - i;
+
+            if (i < r) {
+                p[i] = Math.min(r - i, p[mirror]);
+            }
+
+            while (str.charAt(i + p[i] + 1) ==
+                   str.charAt(i - p[i] - 1)) {
+                p[i]++;
+            }
+
+            if (i + p[i] > r) {
+                c = i;
+                r = i + p[i];
+            }
+
+            if (p[i] > maxLen) {
+                maxLen = p[i];
+                center = i;
+            }
+        }
+
+        int start = (center - maxLen) / 2;
+        return s.substring(start, start + maxLen);
+    }
+}
